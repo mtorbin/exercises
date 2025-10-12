@@ -3,21 +3,54 @@
     padding: 0;
 }
 
-#navigationPanel {
-    background-color: blue;
-    /* box-sizing: border-box; */
+#iframeContainer {
+    display: flex;
+    justify-content: center;
+    background-color: #B4CED4;
+}
+
+#panelContainer {
+    display: flex;
+    justify-content: center;
+    background-color: #B4CED4;
     width: 100%;
+    height: auto;
+}
+
+#navigationPanel {
+    display: flex;
+    justify-content: center;
+    background-color: #FFFEF4;
+    /* box-sizing: border-box; */
+    width: 60%;
     height: auto;
 }
 
 .navigation {
     font-size: 20px;
-    width: 20%;
+    width: 24%;
     height: 50px;
 }
 
 input {
+    text-align: right;
     font-size: 20px;
-    width: 5%;
+    width: 4%;
     height: 46px;
+}
+
+#showNumber {
+    font-family: Arial;
+    background-color: #FFFEF4;
+    border: 1px solid black;
+    text-align: center;
+    line-height: 50px;
+    height: 48px;
+}
+
+footer {
+    background-color: #B4CED4;
+    text-align: center;
+    line-height: 30px;
+    height: 30px;
 }

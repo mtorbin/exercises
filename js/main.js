@@ -3,24 +3,46 @@ const iframe = document.createElement('iframe');
 const buttonPrevious = document.querySelector('#previous');
 const buttonNext = document.querySelector('#next');
 const buttonGoTo = document.querySelector('#goTo');
+const inputNumber = document.querySelector('input');
+const showNumber = document.querySelector('#showNumber');
 const exercisePath = 'https://kompan.fitness/exercise/';
 let exerciseNumber = 1;
 
 // setting up iframe
-iframe.src = exercisePath + exerciseNumber;
-iframe.width = '100%';
-iframe.height = '850px';
-iframe.setAttribute('border', '1px');
+iframe.width = '60%';
+iframe.height = '860px';
+iframe.style.border = "1px solid black";
+iframe.style.backgroundColor = "#FFFEF4";
 iframe.title = 'Embedded';
 
 iframeContainer.appendChild(iframe);
 
-buttonNext.addEventListener('click', () => {
-    exerciseNumber++;
+const updatePage = () => {
     iframe.src = exercisePath + exerciseNumber;
+    showNumber.innerHTML = "Exercise " + exerciseNumber;
+};
+
+updatePage();
+
+// events
+buttonNext.addEventListener('click', () => {
+    if(exerciseNumber < 331) {
+        exerciseNumber++;
+        updatePage();
+    }
 });
 
 buttonPrevious.addEventListener('click', () => {
-    exerciseNumber--;
-    iframe.src = exercisePath + exerciseNumber;
+    if(exerciseNumber > 1) {
+        exerciseNumber--;
+        updatePage();
+    }
+});
+
+buttonGoTo.addEventListener('click', () => {
+    if(inputNumber.value >= 1 && inputNumber.value <= 331) {
+        exerciseNumber = inputNumber.value;
+        updatePage();
+    }
+    inputNumber.value = '';  
 });
