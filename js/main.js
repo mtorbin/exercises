@@ -13,6 +13,7 @@ iframe.width = '60%';
 iframe.height = '860px';
 iframe.style.border = "1px solid black";
 iframe.style.backgroundColor = "#FFFEF4";
+iframe.style.borderRadius = "15px";
 iframe.title = 'Embedded';
 
 iframeContainer.appendChild(iframe);
